@@ -20,83 +20,80 @@ import { useNavigate } from "react-router";
 import { Button } from "../../components/ui/button";
 import { Card } from "../../components/ui/card";
 
+// Contexts
+import { useLanguage } from "../../contexts/LanguageContext";
+
 const mainFeatures = [
   {
     icon: Coins,
-    title: "Reward Coins System",
-    description:
-      "Earn IlmCoins for every lesson completed, quiz passed, and milestone achieved. Redeem your coins for certificates, premium courses, and exclusive content.",
+    titleKey: "features.reward.title",
+    descriptionKey: "features.reward.description",
     gradient: "from-yellow-400 to-orange-400",
     features: [
-      "Earn coins for completing lessons",
-      "Bonus rewards for streaks",
-      "Redeem for premium content",
-      "Track your earning history",
+      "features.reward.feature1",
+      "features.reward.feature2",
+      "features.reward.feature3",
+      "features.reward.feature4",
     ],
   },
   {
     icon: BookOpen,
-    title: "Interactive Courses",
-    description:
-      "Access a vast library of courses across multiple subjects, all designed with interactive elements to keep you engaged and motivated throughout your learning journey.",
+    titleKey: "features.interactive.title",
+    descriptionKey: "features.interactive.description",
     gradient: "from-blue-400 to-indigo-400",
     features: [
-      "Video lessons with quizzes",
-      "Hands-on projects",
-      "Downloadable resources",
-      "Self-paced learning",
+      "features.interactive.feature1",
+      "features.interactive.feature2",
+      "features.interactive.feature3",
+      "features.interactive.feature4",
     ],
   },
   {
     icon: Award,
-    title: "Achievements & Certificates",
-    description:
-      "Showcase your accomplishments with digital badges and certificates. Build your portfolio and demonstrate your skills to potential employers or educational institutions.",
+    titleKey: "features.achievements.title",
+    descriptionKey: "features.achievements.description",
     gradient: "from-purple-400 to-pink-400",
     features: [
-      "Digital certificates",
-      "Skill badges",
-      "Shareable achievements",
-      "Portfolio building",
+      "features.achievements.feature1",
+      "features.achievements.feature2",
+      "features.achievements.feature3",
+      "features.achievements.feature4",
     ],
   },
   {
     icon: TrendingUp,
-    title: "Student Dashboard",
-    description:
-      "Monitor your progress with comprehensive analytics. Track your learning patterns, identify strengths, and discover areas for improvement with detailed insights.",
+    titleKey: "features.dashboard.title",
+    descriptionKey: "features.dashboard.description",
     gradient: "from-green-400 to-emerald-400",
     features: [
-      "Progress tracking",
-      "Performance analytics",
-      "Learning insights",
-      "Goal setting tools",
+      "features.dashboard.feature1",
+      "features.dashboard.feature2",
+      "features.dashboard.feature3",
+      "features.dashboard.feature4",
     ],
   },
   {
     icon: Users,
-    title: "Mentorship & Support",
-    description:
-      "Connect with experienced mentors who provide personalized guidance, answer questions, and help you navigate your educational journey with expert advice.",
+    titleKey: "features.mentorship.title",
+    descriptionKey: "features.mentorship.description",
     gradient: "from-red-400 to-pink-400",
     features: [
-      "One-on-one mentoring",
-      "24/7 support chat",
-      "Community forums",
-      "Expert guidance",
+      "features.mentorship.feature1",
+      "features.mentorship.feature2",
+      "features.mentorship.feature3",
+      "features.mentorship.feature4",
     ],
   },
   {
     icon: Video,
-    title: "Live Sessions",
-    description:
-      "Participate in live interactive sessions with instructors and fellow students. Engage in real-time discussions and get immediate answers to your questions.",
+    titleKey: "features.live.title",
+    descriptionKey: "features.live.description",
     gradient: "from-cyan-400 to-blue-400",
     features: [
-      "Live webinars",
-      "Q&A sessions",
-      "Interactive workshops",
-      "Recording access",
+      "features.live.feature1",
+      "features.live.feature2",
+      "features.live.feature3",
+      "features.live.feature4",
     ],
   },
 ];
@@ -104,30 +101,31 @@ const mainFeatures = [
 const additionalFeatures = [
   {
     icon: MessageCircle,
-    title: "Discussion Forums",
-    description: "Engage with community",
+    titleKey: "features.additional.forums",
+    descriptionKey: "features.additional.forumsDesc",
   },
   {
     icon: Shield,
-    title: "Secure Platform",
-    description: "Your data is protected",
+    titleKey: "features.additional.secure",
+    descriptionKey: "features.additional.secureDesc",
   },
-  { icon: Zap, title: "Quick Learning", description: "Learn at your pace" },
+  { icon: Zap, titleKey: "features.additional.quick", descriptionKey: "features.additional.quickDesc" },
   {
     icon: Target,
-    title: "Goal Tracking",
-    description: "Set and achieve goals",
+    titleKey: "features.additional.goals",
+    descriptionKey: "features.additional.goalsDesc",
   },
-  { icon: Bell, title: "Smart Reminders", description: "Stay on track" },
+  { icon: Bell, titleKey: "features.additional.reminders", descriptionKey: "features.additional.remindersDesc" },
   {
     icon: CheckCircle2,
-    title: "Progress Reports",
-    description: "Detailed insights",
+    titleKey: "features.additional.reports",
+    descriptionKey: "features.additional.reportsDesc",
   },
 ];
 
 export default function Features({ onNavigate }) {
   const navigate = useNavigate();
+  const { t } = useLanguage();
 
   return (
     <div className="min-h-screen">
@@ -141,14 +139,13 @@ export default function Features({ onNavigate }) {
             className="text-center mb-16"
           >
             <h1 className="text-5xl lg:text-6xl text-gray-800 mb-6">
-              Platform{" "}
+              {t('features.title')}{" "}
               <span className="bg-gradient-to-r from-blue-600 to-green-600 bg-clip-text text-transparent">
-                Features
+                {t('features.titleHighlight')}
               </span>
             </h1>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Discover all the powerful tools and features designed to make your
-              learning experience exceptional.
+              {t('features.subtitle')}
             </p>
           </motion.div>
 
@@ -156,7 +153,7 @@ export default function Features({ onNavigate }) {
           <div className="space-y-8 mb-20">
             {mainFeatures.map((feature, index) => (
               <motion.div
-                key={feature.title}
+                key={t(feature.titleKey)}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -173,15 +170,15 @@ export default function Features({ onNavigate }) {
                         </div>
                         <div>
                           <h3 className="text-2xl text-gray-800 mb-2">
-                            {feature.title}
+                            {t(feature.titleKey)}
                           </h3>
-                          <p className="text-gray-600">{feature.description}</p>
+                          <p className="text-gray-600">{t(feature.descriptionKey)}</p>
                         </div>
                       </div>
                     </div>
                     <div className="bg-gray-50 rounded-2xl p-6">
                       <h4 className="text-sm text-gray-500 mb-4">
-                        Key Features:
+                        {t('features.keyFeatures')}
                       </h4>
                       <ul className="space-y-3">
                         {feature.features.map((item) => (
@@ -190,7 +187,7 @@ export default function Features({ onNavigate }) {
                             className="flex items-center gap-2 text-sm text-gray-700"
                           >
                             <CheckCircle2 className="w-4 h-4 text-green-500 flex-shrink-0" />
-                            <span>{item}</span>
+                            <span>{t(item)}</span>
                           </li>
                         ))}
                       </ul>
@@ -210,12 +207,12 @@ export default function Features({ onNavigate }) {
             className="mb-16"
           >
             <h2 className="text-3xl text-gray-800 text-center mb-12">
-              And Much More...
+              {t('features.andMore')}
             </h2>
             <div className="grid md:grid-cols-3 lg:grid-cols-6 gap-4">
               {additionalFeatures.map((feature, index) => (
                 <motion.div
-                  key={feature.title}
+                  key={t(feature.titleKey)}
                   initial={{ opacity: 0, scale: 0.9 }}
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
@@ -224,10 +221,10 @@ export default function Features({ onNavigate }) {
                   <Card className="p-6 bg-white border-gray-200 rounded-2xl hover:shadow-lg transition-all duration-300 hover:-translate-y-1 text-center h-full">
                     <feature.icon className="w-8 h-8 text-blue-500 mx-auto mb-3" />
                     <h4 className="text-sm text-gray-800 mb-1">
-                      {feature.title}
+                      {t(feature.titleKey)}
                     </h4>
                     <p className="text-xs text-gray-600">
-                      {feature.description}
+                      {t(feature.descriptionKey)}
                     </p>
                   </Card>
                 </motion.div>
@@ -245,25 +242,24 @@ export default function Features({ onNavigate }) {
           >
             <Card className="p-12 bg-gradient-to-br from-blue-400 to-green-400 border-0 rounded-3xl text-white">
               <h2 className="text-3xl mb-4">
-                Ready to Experience All These Features?
+                {t('features.cta.title')}
               </h2>
               <p className="text-lg text-white/90 mb-8 max-w-2xl mx-auto">
-                Join IlmCoin today and unlock a world of interactive learning,
-                rewards, and achievements.
+                {t('features.cta.description')}
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button
                   onClick={() => navigate("/login")}
                   className="bg-white hover:bg-gray-100 text-blue-600 rounded-full px-8 py-6 shadow-lg hover:shadow-xl transition-all"
                 >
-                  Start Learning Now
+                  {t('features.cta.startLearning')}
                 </Button>
                 <Button
                   onClick={() => navigate("/contact")}
                   variant="outline"
                   className="border-white text-white hover:bg-white/10 rounded-full px-8 py-6 transition-all"
                 >
-                  Contact Us
+                  {t('features.cta.contactUs')}
                 </Button>
               </div>
             </Card>

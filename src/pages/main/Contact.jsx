@@ -22,7 +22,11 @@ import { Textarea } from "../../components/ui/textarea";
 import { Card } from "../../components/ui/card";
 import { Toaster } from "../../components/ui/sonner";
 
+// Context
+import { useLanguage } from "../../contexts/LanguageContext";
+
 export default function Contact() {
+  const { t } = useLanguage();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -33,7 +37,7 @@ export default function Contact() {
   const handleSubmit = (e) => {
     e.preventDefault();
     setSubmitted(true);
-    toast.success("Message sent successfully! We'll get back to you soon.");
+    toast.success(t("contact.form.success"));
     setTimeout(() => {
       setFormData({ name: "", email: "", message: "" });
       setSubmitted(false);
@@ -61,14 +65,13 @@ export default function Contact() {
             className="text-center mb-16"
           >
             <h1 className="text-5xl lg:text-6xl text-gray-800 mb-6">
-              Get in{" "}
+              {t("contact.title")}{" "}
               <span className="bg-gradient-to-r from-blue-600 to-green-600 bg-clip-text text-transparent">
-                Touch
+                {t("contact.titleHighlight")}
               </span>
             </h1>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Have questions? We'd love to hear from you. Send us a message and
-              we'll respond as soon as possible.
+              {t("contact.subtitle")}
             </p>
           </motion.div>
 
@@ -82,12 +85,12 @@ export default function Contact() {
             >
               <Card className="p-8 bg-white border-gray-200 rounded-3xl shadow-lg">
                 <h2 className="text-2xl text-gray-800 mb-6">
-                  Send us a Message
+                  {t("contact.form.title")}
                 </h2>
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div>
                     <Label htmlFor="name" className="text-gray-700 mb-2 block">
-                      Your Name
+                      {t("contact.form.name")}
                     </Label>
                     <Input
                       id="name"
@@ -95,7 +98,7 @@ export default function Contact() {
                       type="text"
                       value={formData.name}
                       onChange={handleChange}
-                      placeholder="John Doe"
+                      placeholder={t("contact.form.namePlaceholder")}
                       className="h-12 bg-gray-50 border-gray-200 rounded-xl focus:bg-white transition-all"
                       required
                     />
@@ -103,7 +106,7 @@ export default function Contact() {
 
                   <div>
                     <Label htmlFor="email" className="text-gray-700 mb-2 block">
-                      Email Address
+                      {t("contact.form.email")}
                     </Label>
                     <Input
                       id="email"
@@ -111,7 +114,7 @@ export default function Contact() {
                       type="email"
                       value={formData.email}
                       onChange={handleChange}
-                      placeholder="john@example.com"
+                      placeholder={t("contact.form.emailPlaceholder")}
                       className="h-12 bg-gray-50 border-gray-200 rounded-xl focus:bg-white transition-all"
                       required
                     />
@@ -122,14 +125,14 @@ export default function Contact() {
                       htmlFor="message"
                       className="text-gray-700 mb-2 block"
                     >
-                      Message
+                      {t("contact.form.message")}
                     </Label>
                     <Textarea
                       id="message"
                       name="message"
                       value={formData.message}
                       onChange={handleChange}
-                      placeholder="Tell us how we can help you..."
+                      placeholder={t("contact.form.messagePlaceholder")}
                       rows={6}
                       className="bg-gray-50 border-gray-200 rounded-xl focus:bg-white transition-all resize-none"
                       required
@@ -144,12 +147,12 @@ export default function Contact() {
                     {submitted ? (
                       <>
                         <CheckCircle2 className="w-5 h-5 mr-2" />
-                        Message Sent!
+                        {t("contact.form.sent")}
                       </>
                     ) : (
                       <>
                         <Send className="w-5 h-5 mr-2" />
-                        Send Message
+                        {t("contact.form.send")}
                       </>
                     )}
                   </Button>
@@ -167,7 +170,7 @@ export default function Contact() {
               {/* Contact Details */}
               <Card className="p-6 bg-white border-gray-200 rounded-2xl shadow-lg">
                 <h3 className="text-xl text-gray-800 mb-6">
-                  Contact Information
+                  {t("contact.info.title")}
                 </h3>
                 <div className="space-y-4">
                   <div className="flex items-start gap-4">
@@ -175,7 +178,7 @@ export default function Contact() {
                       <Mail className="w-5 h-5 text-blue-600" />
                     </div>
                     <div>
-                      <p className="text-sm text-gray-500 mb-1">Email</p>
+                      <p className="text-sm text-gray-500 mb-1">{t("contact.info.email")}</p>
                       <p className="text-gray-800">support@ilmcoin.com</p>
                     </div>
                   </div>
@@ -185,7 +188,7 @@ export default function Contact() {
                       <Phone className="w-5 h-5 text-green-600" />
                     </div>
                     <div>
-                      <p className="text-sm text-gray-500 mb-1">Phone</p>
+                      <p className="text-sm text-gray-500 mb-1">{t("contact.info.phone")}</p>
                       <p className="text-gray-800">+1 (555) 123-4567</p>
                     </div>
                   </div>
@@ -195,7 +198,7 @@ export default function Contact() {
                       <MapPin className="w-5 h-5 text-purple-600" />
                     </div>
                     <div>
-                      <p className="text-sm text-gray-500 mb-1">Address</p>
+                      <p className="text-sm text-gray-500 mb-1">{t("contact.info.address")}</p>
                       <p className="text-gray-800">
                         123 Education Street
                         <br />

@@ -1,0 +1,10 @@
+- [x] Import useLanguage hook in Features.jsx
+- [x] Replace hardcoded strings with translation keys using t() function
+- [x] Update mainFeatures array to use translations
+- [x] Update additionalFeatures array to use translations
+- [x] Update CTA section to use translations
+- [x] Internationalize Home.jsx page
+- [ ] Internationalize Contact.jsx page
+- [ ] Internationalize Dashboard.jsx component
+- [ ] Add missing translation keys to LanguageContext.jsx
+- [ ] Test all pages for Uzbek translations
