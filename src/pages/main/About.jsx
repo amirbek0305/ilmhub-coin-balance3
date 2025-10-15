@@ -1,4 +1,4 @@
-// Libraries
+ // Libraries
 import { motion } from "motion/react";
 import {
   Target,
@@ -15,62 +15,62 @@ import { Button } from "../../components/ui/button";
 import { Card } from "../../components/ui/card";
 import { ImageWithFallback } from "../../components/figma/ImageWithFallback";
 
-const whyChoose = [
-  {
-    icon: Target,
-    title: "Clear Learning Goals",
-    description:
-      "Set and track your educational objectives with our structured curriculum and personalized learning paths.",
-  },
-  {
-    icon: TrendingUp,
-    title: "Track Your Progress",
-    description:
-      "Monitor your improvement with detailed analytics and insights into your learning journey.",
-  },
-  {
-    icon: Shield,
-    title: "Safe & Secure",
-    description:
-      "Your data is protected with industry-standard security measures and privacy protocols.",
-  },
-  {
-    icon: Heart,
-    title: "Student-Centered",
-    description:
-      "Every feature is designed with students in mind, ensuring an engaging and supportive experience.",
-  },
-];
-
-const team = [
-  {
-    name: "Sarah Ahmed",
-    role: "CEO & Founder",
-    image:
-      "https://images.unsplash.com/photo-1560250097-0b93528c311a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBwb3J0cmFpdHxlbnwxfHx8fDE3NjAyNDA1NTR8MA&ixlib=rb-4.1.0&q=80&w=400",
-  },
-  {
-    name: "Michael Chen",
-    role: "Chief Technology Officer",
-    image:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80",
-  },
-  {
-    name: "Aisha Khan",
-    role: "Head of Education",
-    image:
-      "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80",
-  },
-  {
-    name: "David Rodriguez",
-    role: "Product Manager",
-    image:
-      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80",
-  },
-];
+// Context
+import { useLanguage } from "../../contexts/LanguageContext";
 
 export default function About() {
+  const { t } = useLanguage();
   const navigate = useNavigate();
+
+  const whyChoose = [
+    {
+      icon: Target,
+      title: t("about.why.goals"),
+      description: t("about.why.goalsDesc"),
+    },
+    {
+      icon: TrendingUp,
+      title: t("about.why.progress"),
+      description: t("about.why.progressDesc"),
+    },
+    {
+      icon: Shield,
+      title: t("about.why.secure"),
+      description: t("about.why.secureDesc"),
+    },
+    {
+      icon: Heart,
+      title: t("about.why.centered"),
+      description: t("about.why.centeredDesc"),
+    },
+  ];
+
+  const team = [
+    {
+      name: "Sarah Ahmed",
+      role: t("team.ceo"),
+      image:
+        "https://images.unsplash.com/photo-1560250097-0b93528c311a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBwb3J0cmFpdHxlbnwxfHx8fDE3NjAyNDA1NTR8MA&ixlib=rb-4.1.0&q=80&w=400",
+    },
+    {
+      name: "Michael Chen",
+      role: t("team.cto"),
+      image:
+        "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80",
+    },
+    {
+      name: "Aisha Khan",
+      role: t("team.education"),
+      image:
+        "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80",
+    },
+    {
+      name: "David Rodriguez",
+      role: t("team.product"),
+      image:
+        "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80",
+    },
+  ];
 
   return (
     <div className="min-h-screen">
@@ -84,14 +84,13 @@ export default function About() {
             className="text-center mb-16"
           >
             <h1 className="text-5xl lg:text-6xl text-gray-800 mb-6">
-              About{" "}
+              {t("about.title")}{" "}
               <span className="bg-gradient-to-r from-blue-600 to-green-600 bg-clip-text text-transparent">
                 IlmCoin
               </span>
             </h1>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Transforming education through innovation, engagement, and
-              rewards.
+              {t("about.subtitle")}
             </p>
           </motion.div>
 
@@ -120,21 +119,16 @@ export default function About() {
             >
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-100 border border-blue-200 mb-6">
                 <Target className="w-4 h-4 text-blue-600" />
-                <span className="text-sm text-blue-700">Our Mission</span>
+                <span className="text-sm text-blue-700">{t("about.missionBadge")}</span>
               </div>
               <h2 className="text-4xl text-gray-800 mb-6">
-                Empowering Learners Worldwide
+                {t("about.missionTitle")}
               </h2>
               <p className="text-lg text-gray-600 mb-6">
-                At IlmCoin, we believe that education should be accessible,
-                engaging, and rewarding for everyone. Our platform was born from
-                the vision of making learning a joyful experience rather than a
-                burden.
+                {t("about.missionDesc1")}
               </p>
               <p className="text-lg text-gray-600 mb-6">
-                We combine cutting-edge technology with proven educational
-                methodologies to create an environment where students are
-                motivated to learn, grow, and achieve their full potential.
+                {t("about.missionDesc2")}
               </p>
               <div className="grid grid-cols-2 gap-6">
                 <div className="flex items-start gap-3">
@@ -143,7 +137,7 @@ export default function About() {
                   </div>
                   <div>
                     <p className="text-2xl text-gray-800 mb-1">50K+</p>
-                    <p className="text-sm text-gray-600">Active Students</p>
+                    <p className="text-sm text-gray-600">{t("about.stats.students")}</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
@@ -152,7 +146,7 @@ export default function About() {
                   </div>
                   <div>
                     <p className="text-2xl text-gray-800 mb-1">500+</p>
-                    <p className="text-sm text-gray-600">Courses</p>
+                    <p className="text-sm text-gray-600">{t("about.stats.courses")}</p>
                   </div>
                 </div>
               </div>
@@ -171,10 +165,9 @@ export default function About() {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <h2 className="text-4xl text-gray-800 mb-4">Why Choose IlmCoin?</h2>
+            <h2 className="text-4xl text-gray-800 mb-4">{t("about.why.title")}</h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Discover what makes our platform the perfect choice for your
-              learning journey.
+              {t("about.why.subtitle")}
             </p>
           </motion.div>
 
@@ -210,10 +203,9 @@ export default function About() {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <h2 className="text-4xl text-gray-800 mb-4">Meet Our Team</h2>
+            <h2 className="text-4xl text-gray-800 mb-4">{t("about.team.title")}</h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Passionate educators and technologists working together to
-              revolutionize learning.
+              {t("about.team.subtitle")}
             </p>
           </motion.div>
 
@@ -253,25 +245,24 @@ export default function About() {
             transition={{ duration: 0.6 }}
           >
             <h2 className="text-4xl text-white mb-6">
-              Ready to Start Your Journey?
+              {t("about.cta.title")}
             </h2>
             <p className="text-xl text-white/90 mb-8">
-              Join thousands of students who are already learning, growing, and
-              earning rewards with IlmCoin.
+              {t("about.cta.subtitle")}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button
                 onClick={() => navigate("/login")}
                 className="bg-white hover:bg-gray-100 text-blue-600 rounded-full px-8 py-6 shadow-lg hover:shadow-xl transition-all"
               >
-                Get Started Now
+                {t("about.cta.getStarted")}
               </Button>
               <Button
                 onClick={() => navigate("/features")}
                 variant="outline"
                 className="border-white text-white hover:bg-white/10 rounded-full px-8 py-6 transition-all"
               >
-                Explore Features
+                {t("about.cta.explore")}
               </Button>
             </div>
           </motion.div>
